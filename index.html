@@ -54,7 +54,7 @@
   <!-- High-Performance Font Loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;800;900&family=Heebo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;700;800&family=Heebo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheets -->
   <link rel="stylesheet" href="assets/css/tokens.css">
@@ -233,11 +233,17 @@
       <a href="#comparison" class="mobile-nav-link" data-i18n="nav_comparison">השוואה</a>
       <a href="#features" class="mobile-nav-link" data-i18n="nav_features">יכולות</a>
       <a href="#engineering" class="mobile-nav-link" data-i18n="nav_engineering">בנצ'מרק</a>
-      <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
-        <a href="https://github.com/TypesetOK/typesetok/releases/latest" class="btn btn-primary download-link-portable" style="justify-content: center;" data-i18n="mnav_download">
-          הורדת התוכנה ל-Windows
+      <div class="mobile-drawer-cta" style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px;">
+        <a href="https://github.com/TypesetOK/typesetok/releases/latest" class="btn btn-primary btn-lg download-link-portable" style="justify-content: center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="8.5" height="8.5" rx="2.2" fill="currentColor"/>
+            <rect x="13" y="2.5" width="8.5" height="8.5" rx="2.2" fill="currentColor" opacity="0.88"/>
+            <rect x="2.5" y="13" width="8.5" height="8.5" rx="2.2" fill="currentColor" opacity="0.88"/>
+            <rect x="13" y="13" width="8.5" height="8.5" rx="2.2" fill="currentColor" opacity="0.72"/>
+          </svg>
+          <span data-i18n="mnav_download">הורדת התוכנה ל-Windows</span>
         </a>
-        <a href="https://github.com/TypesetOK/typesetok" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="justify-content: center;" data-i18n="hero_cta_github">
+        <a href="https://github.com/TypesetOK/typesetok" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg" style="justify-content: center;" data-i18n="hero_cta_github">
           מאגר הקוד ב-GitHub
         </a>
       </div>
@@ -255,6 +261,16 @@
         
         <!-- Left Column: Sharp Title & Single Primary Action -->
         <div class="hero-copy">
+          <div class="hero-ai-pill">
+            <span class="ai-spark-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z" fill="currentColor"/>
+                <circle cx="19" cy="5" r="1.5" fill="currentColor" opacity="0.7"/>
+              </svg>
+            </span>
+            <span data-i18n="hero_ai_badge">מנוע עימוד חכם • אופטימיזציית AI-Grade וליבת Rust</span>
+          </div>
+
           <h1 class="hero-title">
             <span data-i18n="hero_title_1">עימוד ספרים אמיתי.</span><br>
             <span class="highlight-blue" data-i18n="hero_title_2">חופשי, פתוח ומדויק לדפוס.</span>
@@ -271,7 +287,21 @@
                 <span data-i18n="dl_card_badge">שחרור רשמי</span>
                 <code class="release-version-tag">v0.36.6</code>
               </span>
-              <span class="hero-dl-os" data-i18n="dl_card_os">Windows 10 / 11 (64-bit)</span>
+              <span class="hero-dl-os">
+                <svg class="win11-modern-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="win11Grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#38BDF8"/>
+                      <stop offset="100%" stop-color="#2563EB"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="2.5" y="2.5" width="8.5" height="8.5" rx="2.2" fill="url(#win11Grad)"/>
+                  <rect x="13" y="2.5" width="8.5" height="8.5" rx="2.2" fill="url(#win11Grad)" opacity="0.9"/>
+                  <rect x="2.5" y="13" width="8.5" height="8.5" rx="2.2" fill="url(#win11Grad)" opacity="0.9"/>
+                  <rect x="13" y="13" width="8.5" height="8.5" rx="2.2" fill="url(#win11Grad)" opacity="0.78"/>
+                </svg>
+                <span data-i18n="dl_card_os">Windows 10 / 11 (64-bit)</span>
+              </span>
             </div>
 
             <a href="https://github.com/TypesetOK/typesetok/releases/latest" class="btn-dl-primary download-link-portable" aria-label="הורדה ישירה של TypesetOK ל-Windows" data-i18n-attr="aria-label:aria_dl_portable">
@@ -292,8 +322,8 @@
             <div class="hero-dl-secondary">
               <a href="https://github.com/TypesetOK/typesetok/releases/latest" class="btn-dl-ghost download-link-installer" aria-label="הורדת קובץ התקנה ל-Windows" data-i18n-attr="aria-label:aria_dl_installer">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="3"/>
-                  <path d="M12 8v8m0 0-3-3m3 3 3-3"/>
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                  <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
                 </svg>
                 <span data-i18n="dl_btn_installer_title">קובץ התקנה (Setup.exe)</span>
               </a>

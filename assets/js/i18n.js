@@ -85,6 +85,7 @@ const TOK_TRANSLATIONS = {
     mnav_download: "Download for Windows",
 
     // Hero
+    hero_ai_badge: "Smart Typesetting Engine • AI-Grade Optimization & Rust Core",
     hero_badge: "Professional open-source desktop typesetting • Free, no lock-in",
     hero_title_1: "Real book typesetting.",
     hero_title_2: "Free, open and press-ready.",
@@ -357,6 +358,7 @@ const TOK_TRANSLATIONS = {
     mnav_download: "Descargar para Windows",
 
     // Hero
+    hero_ai_badge: "Motor Inteligente • Optimización AI-Grade y Núcleo Rust",
     hero_badge: "Autoedición profesional de código abierto • Gratuita y sin ataduras",
     hero_title_1: "Composición de libros de verdad.",
     hero_title_2: "Libre, abierta y lista para imprenta.",
@@ -629,6 +631,7 @@ const TOK_TRANSLATIONS = {
     mnav_download: "Télécharger pour Windows",
 
     // Hero
+    hero_ai_badge: "Moteur Intelligent • Optimisation AI-Grade & Cœur Rust",
     hero_badge: "PAO professionnelle open source • Gratuite et sans verrouillage",
     hero_title_1: "La vraie composition de livres.",
     hero_title_2: "Libre, ouverte et prête pour l'impression.",
@@ -893,12 +896,33 @@ function tokLangFromUrl() {
   return null;
 }
 
-// Priority: ?lang=xx (hreflang alternates) > saved preference > Hebrew.
+function tokLangFromBrowser() {
+  try {
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : (navigator.language ? [navigator.language] : []);
+    for (let i = 0; i < langs.length; i++) {
+      const raw = String(langs[i] || '').trim().toLowerCase();
+      if (!raw) continue;
+      if (tokIsLang(raw)) return raw;
+      const base = raw.split(/[-_]/)[0];
+      const normalized = base === 'iw' ? 'he' : base;
+      if (tokIsLang(normalized)) return normalized;
+    }
+  } catch (e) {
+    // ignore
+  }
+  return null;
+}
+
+// Priority: ?lang=xx (hreflang alternates) > saved preference > browser default > Hebrew.
 function tokInitialLang() {
   const fromUrl = tokLangFromUrl();
   if (fromUrl) return fromUrl;
   const saved = tokStorageGet(TOK_STORAGE_KEY);
   if (tokIsLang(saved)) return saved;
+  const fromBrowser = tokLangFromBrowser();
+  if (fromBrowser) return fromBrowser;
   return TOK_DEFAULT_LANG;
 }
 
@@ -1017,14 +1041,15 @@ function tokSyncUrl(lang) {
 }
 
 /**
- * Switches the page language. Options: { updateUrl: boolean } (default true).
+ * Switches the page language. Options: { updateUrl: boolean, persist: boolean } (both default true).
  */
 function setAppLanguage(lang, options) {
   if (!tokIsLang(lang)) lang = TOK_DEFAULT_LANG;
   const updateUrl = !options || options.updateUrl !== false;
+  const persist = !options || options.persist !== false;
 
   tokCurrentLang = lang;
-  tokStorageSet(TOK_STORAGE_KEY, lang);
+  if (persist) tokStorageSet(TOK_STORAGE_KEY, lang);
 
   const root = document.documentElement;
   root.lang = lang;
@@ -1089,7 +1114,7 @@ window.TOK_I18N = {
 };
 
 function tokInitI18n() {
-  setAppLanguage(tokCurrentLang, { updateUrl: false });
+  setAppLanguage(tokCurrentLang, { updateUrl: false, persist: false });
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {

@@ -56,22 +56,23 @@
   --color-guide-active: #1D63ED;
   --color-grid-overlay: rgba(29, 99, 237, 0.04);
 
-  /* Typography Families */
+  /* Typography Families — Clean Modern UI (Inter + Heebo) + Classical Specimen Serif */
+  --font-display: 'Inter', 'Heebo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Frank Ruhl Libre', 'David Libre', 'David', 'Times New Roman', serif;
-  --font-sans: 'Heebo', 'Assistant', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  /* JetBrains Mono has no Hebrew: Hebrew in "mono" labels falls through to Heebo, not Courier New. */
-  --font-mono: 'JetBrains Mono', 'Heebo', 'Fira Code', ui-monospace, monospace;
+  --font-sans: 'Inter', 'Heebo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* JetBrains Mono has no Hebrew: Hebrew in "mono" labels falls through to Heebo. */
+  --font-mono: 'JetBrains Mono', 'Heebo', ui-monospace, monospace;
 
-  /* Fluid Typographic Scale — Responsive clamp */
-  --font-size-2xs: clamp(0.7rem, 0.65rem + 0.25vw, 0.75rem);
-  --font-size-xs:  clamp(0.78rem, 0.74rem + 0.25vw, 0.84rem);
-  --font-size-sm:  clamp(0.88rem, 0.84rem + 0.25vw, 0.94rem);
-  --font-size-base: clamp(0.96rem, 0.92rem + 0.3vw, 1.06rem);
-  --font-size-lg:  clamp(1.12rem, 1.05rem + 0.4vw, 1.22rem);
-  --font-size-xl:  clamp(1.3rem, 1.18rem + 0.7vw, 1.5rem);
-  --font-size-2xl: clamp(1.55rem, 1.35rem + 1vw, 1.95rem);
-  --font-size-3xl: clamp(1.9rem, 1.6rem + 1.6vw, 2.5rem);
-  --font-size-4xl: clamp(2.3rem, 1.85rem + 2.4vw, 3.4rem);
+  /* Fluid Typographic Scale — Bold & Readable on Mobile (never tiny shrunk text) */
+  --font-size-2xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8rem);
+  --font-size-xs:  clamp(0.84rem, 0.8rem + 0.18vw, 0.9rem);
+  --font-size-sm:  clamp(0.94rem, 0.9rem + 0.2vw, 1rem);
+  --font-size-base: clamp(1rem, 0.96rem + 0.25vw, 1.08rem);
+  --font-size-lg:  clamp(1.15rem, 1.08rem + 0.35vw, 1.28rem);
+  --font-size-xl:  clamp(1.38rem, 1.24rem + 0.65vw, 1.6rem);
+  --font-size-2xl: clamp(1.7rem, 1.45rem + 1vw, 2.1rem);
+  --font-size-3xl: clamp(2rem, 1.65rem + 1.5vw, 2.6rem);
+  --font-size-4xl: clamp(2.25rem, 1.85rem + 2.2vw, 3.45rem);
 
   /* Line Heights */
   --line-height-tight: 1.15;
@@ -94,12 +95,12 @@
   --space-20: 80px;
   --space-24: 96px;
 
-  /* Architectural Radii */
-  --radius-xs: 3px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  /* Modern Soft Architectural Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
   --radius-pill: 9999px;
 
   /* Paper Shadows */
