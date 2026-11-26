@@ -29,18 +29,67 @@
   align-self: flex-start;
 }
 
+.hero-ai-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.16) 0%, rgba(139, 92, 246, 0.14) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  color: #93C5FD;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="light"] .hero-ai-pill {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(124, 58, 237, 0.08) 100%);
+  border-color: rgba(37, 99, 235, 0.28);
+  color: #1D4ED8;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+}
+
+.ai-spark-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #38BDF8;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .ai-spark-icon {
+  color: #2563EB;
+}
+
 .hero-title {
+  font-family: var(--font-display);
   font-size: var(--font-size-4xl);
-  font-weight: 900;
-  line-height: 1.1;
+  font-weight: 800;
+  line-height: 1.12;
   color: var(--color-ink-primary);
   letter-spacing: -0.02em;
 }
 
 .hero-title .highlight-blue {
-  color: var(--color-brand-blue-hover);
+  background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 45%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   position: relative;
   display: inline-block;
+}
+
+[data-theme="light"] .hero-title .highlight-blue {
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 50%, #6D28D9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero-description {
@@ -123,9 +172,27 @@
 }
 
 .hero-dl-os {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--color-ink-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+[data-theme="light"] .hero-dl-os {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.18);
+  color: var(--color-ink-primary);
+}
+
+.win11-modern-icon {
+  flex-shrink: 0;
 }
 
 .btn-dl-primary {
@@ -240,7 +307,7 @@
   padding-top: 2px;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 380px) {
   .hero-dl-secondary {
     grid-template-columns: 1fr;
   }
@@ -699,11 +766,11 @@
   white-space: nowrap;
 }
 
-/* On phones the pill shrinks cleanly so it does not cover text or the a11y button. */
+/* On phones keep the app icon + download CTA as a sleek compact dock without overlapping the a11y trigger. */
 @media (max-width: 600px) {
   .floating-download-widget,
   [dir="ltr"] .floating-download-widget {
-    padding: 5px;
+    padding: 5px 8px 5px 5px;
     bottom: 16px;
   }
 
@@ -713,11 +780,16 @@
 
   [dir="ltr"] .floating-download-widget {
     right: 16px;
+    padding: 5px 5px 5px 8px;
   }
 
-  .floating-widget-badge,
   .floating-widget-info {
     display: none;
+  }
+
+  .floating-widget-badge {
+    width: 30px;
+    height: 30px;
   }
 }
 
@@ -955,11 +1027,13 @@
 }
 
 .comparison-before {
+  z-index: 1;
   background: var(--paper-bg-muted);
   color: var(--paper-ink-secondary);
 }
 
 .comparison-after {
+  z-index: 2;
   background: var(--paper-bg);
   color: var(--paper-ink);
   clip-path: inset(0 0 0 50%);
@@ -1591,8 +1665,51 @@
 }
 
 @media (max-width: 768px) {
+  .hero-section {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-12);
+  }
+
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+    gap: var(--space-4);
+  }
+
+  .hero-ai-pill {
+    align-self: center;
+    font-size: 12px;
+    padding: 6px 14px;
+  }
+
   .hero-title {
-    font-size: var(--font-size-3xl);
+    font-size: clamp(2.15rem, 6.8vw, 2.75rem);
+    line-height: 1.14;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .hero-download-dock {
+    width: 100%;
+    max-width: 100%;
+    text-align: start;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(96, 165, 250, 0.16);
+  }
+
+  .hero-specimen-card {
+    padding: 22px 18px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  .hero-specimen-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
   }
 
   .hero-metrics {
@@ -1600,17 +1717,60 @@
     gap: var(--space-3);
   }
 
+  .story-scene-card {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .scene-content p {
+    font-size: 0.96rem;
+  }
+
   .bento-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .bento-card {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .bento-desc {
+    font-size: 0.94rem;
+    line-height: 1.65;
   }
 
   .bento-card-span-2 {
     grid-column: span 1;
   }
 
+  .comp-presets-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    background: var(--color-bg-subtle);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .comp-preset-btn {
+    padding: 8px 6px;
+    font-size: 12px;
+    border: none;
+    background: transparent;
+    text-align: center;
+  }
+
+  .comp-preset-btn.active {
+    background: var(--color-brand-blue);
+    color: #FFFFFF;
+  }
 
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-6);
   }
 
   .comparison-inner {
