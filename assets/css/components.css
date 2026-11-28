@@ -307,6 +307,87 @@
   color: var(--color-ink-primary);
 }
 
+.hero-dl-note {
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: var(--color-ink-secondary);
+}
+
+[data-theme="light"] .hero-dl-note {
+  background: rgba(37, 99, 235, 0.06);
+  border-color: rgba(37, 99, 235, 0.2);
+  color: var(--color-ink-primary);
+}
+
+.hero-dl-mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hero-dl-copy-btn {
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+
+.hero-dl-share-btn {
+  width: 100%;
+  cursor: pointer;
+}
+
+.hero-dl-switcher {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.hero-dl-switcher-label {
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+}
+
+.platform-switch-btn {
+  min-height: 30px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.platform-switch-btn:hover {
+  color: var(--color-ink-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .platform-switch-btn:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.platform-switch-btn.active {
+  color: var(--color-brand-blue);
+  background: rgba(37, 99, 235, 0.12);
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+.switcher-sep {
+  opacity: 0.45;
+  user-select: none;
+}
+
 .hero-dl-footnotes {
   display: flex;
   flex-wrap: wrap;
