@@ -100,9 +100,38 @@ document.addEventListener('DOMContentLoaded', () => {
   // 5. Release links: the static hrefs point at the releases page; when the
   // GitHub API answers they are upgraded to direct asset downloads.
   const RELEASES_API = 'https://api.github.com/repos/TypesetOK/typesetok/releases?per_page=15';
-  const RELEASES_CACHE_KEY = 'tok_releases_v1';
+  const RELEASES_CACHE_KEY = 'tok_releases_v2';
   const RELEASES_CACHE_MS = 30 * 60 * 1000;
   const GITHUB_DOWNLOAD_PREFIX = 'https://github.com/TypesetOK/typesetok/releases/download/';
+  const RELEASES_PAGE_URL = 'https://github.com/TypesetOK/typesetok/releases/latest';
+
+  /**
+   * Detects the visitor's OS ('windows' | 'linux' | 'macos' | 'mobile') using
+   * Client Hints (navigator.userAgentData) with a navigator.userAgent fallback.
+   */
+  function detectClientOS() {
+    const uad = navigator.userAgentData;
+    if (uad) {
+      if (uad.mobile) return 'mobile';
+      const p = String(uad.platform || '').toLowerCase();
+      if (p.includes('android') || p.includes('ios')) return 'mobile';
+      if (p.includes('win')) return 'windows';
+      if (p.includes('mac')) return 'macos';
+      if (p.includes('linux')) return 'linux';
+    }
+    const ua = String(navigator.userAgent || '');
+    if (/Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua)) {
+      return 'mobile';
+    }
+    // iPadOS 13+ reports Macintosh in UA with touch support
+    if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) {
+      return 'mobile';
+    }
+    if (/Win/i.test(ua)) return 'windows';
+    if (/Mac/i.test(ua)) return 'macos';
+    if (/Linux|X11/i.test(ua)) return 'linux';
+    return 'windows';
+  }
 
   async function loadReleases() {
     try {
