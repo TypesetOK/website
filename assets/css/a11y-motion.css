@@ -175,7 +175,7 @@ select,
    -------------------------------------------------------------------------- */
 .a11y-trigger-btn {
   position: fixed;
-  bottom: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
   right: 24px;
   width: 52px;
   height: 52px;
@@ -190,6 +190,36 @@ select,
   border: 2px solid rgba(255, 255, 255, 0.2);
   cursor: pointer;
   transition: transform var(--motion-fast), background-color var(--motion-fast);
+}
+
+@media (max-width: 600px) {
+  .a11y-trigger-btn {
+    width: 44px;
+    height: 44px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+    opacity: 0.9;
+  }
+
+  .a11y-trigger-btn svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  [dir="ltr"] .a11y-trigger-btn {
+    right: auto;
+    left: 14px;
+  }
+
+  .a11y-drawer {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    right: 14px;
+  }
+
+  [dir="ltr"] .a11y-drawer {
+    right: auto;
+    left: 14px;
+  }
 }
 
 .a11y-trigger-btn:hover {
