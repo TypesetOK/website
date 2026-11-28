@@ -168,6 +168,100 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll(selector).forEach(a => { a.href = url; });
   }
 
+  const resolvedAssets = {
+    portable: RELEASES_PAGE_URL,
+    installer: RELEASES_PAGE_URL,
+    cliWin: RELEASES_PAGE_URL,
+    cliLinux: RELEASES_PAGE_URL,
+    cliMacos: RELEASES_PAGE_URL
+  };
+  let activePlatform = detectClientOS();
+
+  function t(key, fallback) {
+    if (window.tokT) {
+      const val = window.tokT(key);
+      if (val && val !== key) return val;
+    }
+    return fallback;
+  }
+
+  function applyPlatformUI(platform) {
+    activePlatform = platform;
+    const osLabelEl = document.getElementById('heroOsLabel');
+    const osIconEl = document.getElementById('heroOsIcon');
+    const noteEl = document.getElementById('heroDlPlatformNote');
+    const primaryBtn = document.getElementById('heroDlPrimary');
+    const primaryTitle = document.getElementById('heroDlPrimaryTitle');
+    const primarySub = document.getElementById('heroDlPrimarySub');
+    const mobileActions = document.getElementById('heroDlMobileActions');
+    const installerBtn = document.getElementById('heroDlInstaller');
+    const floatingLink = document.getElementById('floatingDownloadLink');
+    const floatingSub = document.querySelector('.floating-widget-sub');
+    const floatingBtnLabel = floatingLink ? floatingLink.querySelector('span') : null;
+
+    document.querySelectorAll('#heroPlatformSwitcher .platform-switch-btn').forEach(btn => {
+      const isMatch = btn.getAttribute('data-platform') === platform;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    if (osIconEl) {
+      if (platform === 'windows') {
+        osIconEl.innerHTML = '<defs><linearGradient id="win11Grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs><rect x="2.5" y="2.5" width="8.5" height="8.5" rx="2.2" fill="url(#win11Grad)"/><rect x="13" y="2.5" width="8.5" height="8.5" rx="2.2" fill="url(#win11Grad)" opacity="0.9"/><rect x="2.5" y="13" width="8.5" height="8.5" rx="2.2" fill="url(#win11Grad)" opacity="0.9"/><rect x="13" y="13" width="8.5" height="8.5" rx="2.2" fill="url(#win11Grad)" opacity="0.78"/>';
+      } else if (platform === 'mobile') {
+        osIconEl.innerHTML = '<rect x="6" y="2" width="12" height="20" rx="2" stroke="currentColor" stroke-width="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+      } else {
+        osIconEl.innerHTML = '<polyline points="4 17 10 11 4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="19" x2="20" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+      }
+    }
+
+    if (platform === 'windows') {
+      if (osLabelEl) osLabelEl.textContent = t('dl_card_os', 'Windows 10 / 11 (64-bit)');
+      if (noteEl) noteEl.hidden = true;
+      if (primaryBtn) {
+        primaryBtn.hidden = false;
+        primaryBtn.href = resolvedAssets.portable;
+      }
+      if (primaryTitle) primaryTitle.textContent = t('dl_btn_portable_title', 'הורדה ישירה (ללא התקנה)');
+      if (primarySub) primarySub.textContent = t('dl_btn_portable_sub', 'ZIP נייד — חילוץ והפעלה מיידית');
+      if (mobileActions) mobileActions.hidden = true;
+      if (installerBtn) installerBtn.hidden = false;
+      if (floatingLink) floatingLink.href = resolvedAssets.portable;
+      if (floatingSub) floatingSub.textContent = t('float_sub', 'גרסה ניידת ללא התקנה');
+      if (floatingBtnLabel) floatingBtnLabel.textContent = t('float_btn', 'הורד חינם');
+    } else if (platform === 'linux' || platform === 'macos') {
+      const isLinux = platform === 'linux';
+      if (osLabelEl) osLabelEl.textContent = t(isLinux ? 'dl_os_linux' : 'dl_os_macos', isLinux ? 'Linux (64-bit CLI)' : 'macOS (CLI)');
+      if (noteEl) {
+        noteEl.hidden = false;
+        noteEl.textContent = t('dl_note_cli_only', 'ממשק ה-Desktop הגרפי זמין כרגע ל-Windows. ניתן להוריד כאן את גרסת ה-CLI הרשמית.');
+      }
+      if (primaryBtn) {
+        primaryBtn.hidden = false;
+        primaryBtn.href = isLinux ? resolvedAssets.cliLinux : resolvedAssets.cliMacos;
+      }
+      if (primaryTitle) primaryTitle.textContent = t(isLinux ? 'dl_btn_linux_title' : 'dl_btn_macos_title', isLinux ? 'הורדת גרסת Linux CLI' : 'הורדת גרסת macOS CLI');
+      if (primarySub) primarySub.textContent = t(isLinux ? 'dl_btn_linux_sub' : 'dl_btn_macos_sub', 'חבילת שורת פקודה רשמית מ-GitHub');
+      if (mobileActions) mobileActions.hidden = true;
+      if (installerBtn) installerBtn.hidden = true;
+      if (floatingLink) floatingLink.href = isLinux ? resolvedAssets.cliLinux : resolvedAssets.cliMacos;
+      if (floatingSub) floatingSub.textContent = t(isLinux ? 'float_sub_linux' : 'float_sub_macos', isLinux ? 'גרסת Linux CLI' : 'גרסת macOS CLI');
+      if (floatingBtnLabel) floatingBtnLabel.textContent = t('float_btn', 'הורד חינם');
+    } else {
+      if (osLabelEl) osLabelEl.textContent = t('dl_os_mobile', 'מכשיר נייד (תוכנת מחשב)');
+      if (noteEl) {
+        noteEl.hidden = false;
+        noteEl.textContent = t('dl_note_mobile', 'TypesetOK היא תוכנת עימוד שולחנית למחשב. העתיקו או שלחו לעצמכם את קישור ההורדה לפתיחה במחשב:');
+      }
+      if (primaryBtn) primaryBtn.hidden = true;
+      if (mobileActions) mobileActions.hidden = false;
+      if (installerBtn) installerBtn.hidden = true;
+      if (floatingLink) floatingLink.href = '#heroDownloadCard';
+      if (floatingSub) floatingSub.textContent = t('float_sub_mobile', 'תוכנת מחשב — ל-Windows / CLI');
+      if (floatingBtnLabel) floatingBtnLabel.textContent = t('float_btn_mobile', 'למרכז ההורדות');
+    }
+  }
+
   async function applyLatestRelease() {
     let releases;
     try {
@@ -184,14 +278,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const inLatest = [latest];
-    setHref('.download-link-portable', findAsset(inLatest, n => n.includes('windows') && n.includes('desktop') && n.endsWith('.zip')));
-    setHref('.download-link-installer', findAsset(inLatest, n => n.endsWith('setup.exe') || n.endsWith('.msi')));
-    setHref('.download-link-cli', findAsset(inLatest, n => n.includes('cli') && n.includes('windows') && n.endsWith('.zip')));
+    resolvedAssets.portable = findAsset(inLatest, n => n.includes('windows') && n.includes('desktop') && n.endsWith('.zip')) || RELEASES_PAGE_URL;
+    resolvedAssets.installer = findAsset(inLatest, n => n.endsWith('setup.exe') || n.endsWith('.msi')) || RELEASES_PAGE_URL;
+    resolvedAssets.cliWin = findAsset(inLatest, n => n.includes('cli') && n.includes('windows') && n.endsWith('.zip')) || RELEASES_PAGE_URL;
     // Linux/macOS CLIs are not built for every release: use the newest one that has them.
-    setHref('.download-link-cli-linux', findAsset(releases, n => n.includes('cli') && n.includes('linux')));
-    setHref('.download-link-cli-macos', findAsset(releases, n => n.includes('cli') && n.includes('macos')));
+    resolvedAssets.cliLinux = findAsset(releases, n => n.includes('cli') && n.includes('linux')) || RELEASES_PAGE_URL;
+    resolvedAssets.cliMacos = findAsset(releases, n => n.includes('cli') && n.includes('macos')) || RELEASES_PAGE_URL;
+
+    setHref('.download-link-portable', resolvedAssets.portable);
+    setHref('.download-link-installer', resolvedAssets.installer);
+    setHref('.download-link-cli', resolvedAssets.cliWin);
+    setHref('.download-link-cli-linux', resolvedAssets.cliLinux);
+    setHref('.download-link-cli-macos', resolvedAssets.cliMacos);
+    applyPlatformUI(activePlatform);
   }
 
+  applyPlatformUI(activePlatform);
   applyLatestRelease();
 
   // 5b. Scroll Reveal Observer (CSS hides .reveal-on-scroll only under .js-reveal)
