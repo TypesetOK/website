@@ -285,7 +285,7 @@
               <span class="hero-dl-release">
                 <span class="hero-dl-dot" aria-hidden="true"></span>
                 <span data-i18n="dl_card_badge">שחרור רשמי</span>
-                <code class="release-version-tag">v0.36.6</code>
+                <button type="button" class="release-version-tag release-version-btn" data-open-modal="changelog" title="מה חדש בגרסה" data-i18n-attr="title:dl_version_tooltip">v0.36.6</button>
               </span>
               <span class="hero-dl-os" id="heroOsBadge">
                 <svg class="win11-modern-icon" id="heroOsIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -1211,6 +1211,20 @@
         <strong>השוואה למערכות קיימות:</strong><br>
         InDesign (טלאי RTL כבד ואיטי) | Affinity Publisher (0% תמיכה בעברית) | תג (תוכנת מונולית ישנה משנות ה-90) | Typst (קוד/Markup בלבד ללא עריכה שולחנית חזותית).
       </div>
+    </div>
+  </div>
+
+  <!-- Changelog Modal (Live from GitHub Releases API) -->
+  <div class="modal-dialog" id="changelogModal" role="dialog" aria-modal="true" aria-labelledby="changelogModalTitle" aria-hidden="true">
+    <div class="modal-header">
+      <h3 class="modal-title" id="changelogModalTitle" data-i18n="changelog_modal_title">מה חדש בגרסה האחרונה</h3>
+      <button type="button" class="modal-close-btn" aria-label="Close" data-i18n-attr="aria-label:modal_close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="changelog-body" id="changelogModalBody">
+      <p class="changelog-loading" data-i18n="changelog_loading">טוען פרטי גרסה מ-GitHub...</p>
+    </div>
+    <div class="changelog-footer">
+      <a href="https://github.com/TypesetOK/typesetok/releases" id="changelogGithubLink" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="changelog_view_github">כל הגרסאות ב-GitHub ↗</a>
     </div>
   </div>
 
