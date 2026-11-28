@@ -61,7 +61,13 @@ const TOK_TRANSLATIONS = {
     float_sub_macos: "גרסת macOS CLI",
     float_sub_mobile: "תוכנת מחשב — ל-Windows / CLI",
     float_btn: "הורד חינם",
-    float_btn_mobile: "למרכז ההורדות"
+    float_btn_mobile: "למרכז ההורדות",
+    dl_version_tooltip: "מה חדש בגרסה",
+    changelog_modal_title: "מה חדש בגרסה האחרונה",
+    changelog_loading: "טוען פרטי גרסה מ-GitHub...",
+    changelog_fallback: "לא ניתן לטעון כרגע את הערות הגרסה. ניתן לצפות בכל החידושים ישירות ב-GitHub Releases.",
+    changelog_view_github: "כל הגרסאות ב-GitHub ↗",
+    changelog_published_prefix: "פורסם:"
   },
 
   en: {
@@ -168,6 +174,12 @@ const TOK_TRANSLATIONS = {
     float_sub_macos: "macOS CLI Release",
     float_sub_mobile: "Desktop app — Windows / CLI",
     float_btn_mobile: "Download hub",
+    dl_version_tooltip: "What's new in this release",
+    changelog_modal_title: "What's New in the Latest Release",
+    changelog_loading: "Loading release notes from GitHub...",
+    changelog_fallback: "Release notes are currently unavailable. You can view all release details directly on GitHub Releases.",
+    changelog_view_github: "All releases on GitHub ↗",
+    changelog_published_prefix: "Published:",
 
     // Storytelling
     story_pretitle: "Chapter 1: Architectural pillars",
@@ -462,6 +474,12 @@ const TOK_TRANSLATIONS = {
     float_sub_macos: "Versión macOS CLI",
     float_sub_mobile: "App de escritorio — Windows / CLI",
     float_btn_mobile: "Ir a descargas",
+    dl_version_tooltip: "Novedades de esta versión",
+    changelog_modal_title: "Novedades de la última versión",
+    changelog_loading: "Cargando notas de la versión desde GitHub...",
+    changelog_fallback: "No se pudieron cargar las notas de la versión en este momento. Puedes verlas directamente en GitHub Releases.",
+    changelog_view_github: "Todas las versiones en GitHub ↗",
+    changelog_published_prefix: "Publicado:",
 
     // Storytelling
     story_pretitle: "Capítulo 1: Pilares de la arquitectura",
@@ -756,6 +774,12 @@ const TOK_TRANSLATIONS = {
     float_sub_macos: "Version macOS CLI",
     float_sub_mobile: "Logiciel de bureau — Windows / CLI",
     float_btn_mobile: "Téléchargements",
+    dl_version_tooltip: "Nouveautés de cette version",
+    changelog_modal_title: "Nouveautés de la dernière version",
+    changelog_loading: "Chargement des notes de version depuis GitHub...",
+    changelog_fallback: "Impossible de charger les notes de version pour le moment. Consultez-les directement sur GitHub Releases.",
+    changelog_view_github: "Toutes les versions sur GitHub ↗",
+    changelog_published_prefix: "Publié :",
 
     // Storytelling
     story_pretitle: "Chapitre 1 : Les piliers de l'architecture",
