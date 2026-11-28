@@ -72,10 +72,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Floating Download Button Glide (Scroll Observer)
   const floatingDownload = document.getElementById('floatingDownloadWidget');
   const heroTriggerEl = document.getElementById('heroDownloadCard') || document.getElementById('hero');
+  const bottomCtaEl = document.getElementById('trust');
 
-  // Shown only once the hero download card has scrolled away above the viewport: on
-  // phones the card starts below the fold, and anchor jumps skip past it entirely, so a
-  // position check on scroll is used rather than an IntersectionObserver.
+  // Shown only once the hero download card has scrolled away above the viewport,
+  // and hidden when the bottom CTA banner is visible so it never crowds footer/CTA content.
   if (floatingDownload) {
     let pending = false;
     const update = () => {
@@ -83,7 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const scrolledPast = heroTriggerEl
         ? heroTriggerEl.getBoundingClientRect().bottom < 0
         : window.scrollY > 350;
-      floatingDownload.classList.toggle('active', scrolledPast);
+      const nearBottomCta = bottomCtaEl
+        ? bottomCtaEl.getBoundingClientRect().top < window.innerHeight - 60
+        : false;
+      floatingDownload.classList.toggle('active', scrolledPast && !nearBottomCta);
     };
     window.addEventListener('scroll', () => {
       if (!pending) {
