@@ -159,6 +159,58 @@
   border: 1px solid rgba(59, 130, 246, 0.28);
 }
 
+.release-version-btn {
+  min-height: 24px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.release-version-btn:hover {
+  background: rgba(29, 99, 237, 0.28);
+  border-color: rgba(96, 165, 250, 0.55);
+  transform: translateY(-1px);
+}
+
+.changelog-body {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-ink-primary);
+  max-height: 55vh;
+  overflow-y: auto;
+  margin-bottom: var(--space-4);
+}
+
+.changelog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 12.5px;
+  color: var(--color-ink-secondary);
+}
+
+.changelog-notes {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--color-ink-secondary);
+  direction: auto;
+  text-align: start;
+}
+
+.changelog-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
 [data-theme="light"] .hero-dl-release code {
   background: rgba(29, 99, 237, 0.1);
   color: #1D4ED8;
