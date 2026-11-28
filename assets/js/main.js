@@ -146,6 +146,10 @@ document.addEventListener('DOMContentLoaded', () => {
       .filter(r => r && !r.draft && !r.prerelease && Array.isArray(r.assets))
       .map(r => ({
         tag: String(r.tag_name || ''),
+        name: String(r.name || ''),
+        body: String(r.body || ''),
+        publishedAt: String(r.published_at || ''),
+        url: String(r.html_url || ''),
         assets: r.assets.map(a => ({ name: String(a.name || '').toLowerCase(), url: String(a.browser_download_url || '') }))
       }));
     try {
@@ -176,6 +180,7 @@ document.addEventListener('DOMContentLoaded', () => {
     cliMacos: RELEASES_PAGE_URL
   };
   let activePlatform = detectClientOS();
+  let latestReleaseMeta = null;
 
   function t(key, fallback) {
     if (window.tokT) {
@@ -272,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!releases || !releases.length) return;
 
     const latest = releases[0];
+    latestReleaseMeta = latest;
     if (/^v?\d+(\.\d+)*$/.test(latest.tag)) {
       document.querySelectorAll('.release-version-tag').forEach(el => { el.textContent = latest.tag; });
       document.querySelectorAll('.floating-widget-title').forEach(el => { el.textContent = `TypesetOK ${latest.tag}`; });
@@ -379,12 +385,55 @@ document.addEventListener('DOMContentLoaded', () => {
     reveals.forEach(el => el.classList.add('revealed'));
   }
 
-  // 6. Modals Management (Architecture & Source Guide)
+  // 6. Modals Management (Architecture, Source Guide & Changelog)
   const modalBackdrop = document.getElementById('modalBackdrop');
   const sourceModal = document.getElementById('sourceModal');
   const archModal = document.getElementById('archModal');
+  const changelogModal = document.getElementById('changelogModal');
+  const changelogBody = document.getElementById('changelogModalBody');
+  const changelogGithubLink = document.getElementById('changelogGithubLink');
   let modalOpener = null;
   let activeModal = null;
+
+  function renderChangelogModal() {
+    if (!changelogBody) return;
+    changelogBody.textContent = '';
+
+    if (latestReleaseMeta) {
+      if (changelogGithubLink && latestReleaseMeta.url && latestReleaseMeta.url.startsWith('https://github.com/TypesetOK/typesetok/')) {
+        changelogGithubLink.href = latestReleaseMeta.url;
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'changelog-meta';
+
+      const titleSpan = document.createElement('strong');
+      titleSpan.textContent = latestReleaseMeta.name || latestReleaseMeta.tag;
+      meta.appendChild(titleSpan);
+
+      if (latestReleaseMeta.publishedAt) {
+        const d = new Date(latestReleaseMeta.publishedAt);
+        if (!Number.isNaN(d.getTime())) {
+          const dateSpan = document.createElement('span');
+          dateSpan.textContent = `${t('changelog_published_prefix', 'פורסם:')} ${d.toLocaleDateString()}`;
+          meta.appendChild(dateSpan);
+        }
+      }
+      changelogBody.appendChild(meta);
+
+      const notes = document.createElement('div');
+      notes.className = 'changelog-notes';
+      notes.textContent = latestReleaseMeta.body && latestReleaseMeta.body.trim()
+        ? latestReleaseMeta.body.trim()
+        : t('changelog_fallback', 'לא ניתן לטעון כרגע את הערות הגרסה. ניתן לצפות בכל החידושים ישירות ב-GitHub Releases.');
+      changelogBody.appendChild(notes);
+    } else {
+      const fallback = document.createElement('p');
+      fallback.className = 'changelog-notes';
+      fallback.textContent = t('changelog_fallback', 'לא ניתן לטעון כרגע את הערות הגרסה. ניתן לצפות בכל החידושים ישירות ב-GitHub Releases.');
+      changelogBody.appendChild(fallback);
+    }
+  }
 
   function openModal(modal) {
     if (!modalBackdrop || !modal) return;
@@ -409,6 +458,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (archModal) {
       archModal.classList.remove('open');
       archModal.setAttribute('aria-hidden', 'true');
+    }
+    if (changelogModal) {
+      changelogModal.classList.remove('open');
+      changelogModal.setAttribute('aria-hidden', 'true');
     }
     document.body.style.overflow = '';
     activeModal = null;
@@ -444,6 +497,14 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       openModal(archModal);
+    });
+  });
+
+  document.querySelectorAll('[data-open-modal="changelog"]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      renderChangelogModal();
+      openModal(changelogModal);
     });
   });
 
