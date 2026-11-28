@@ -296,6 +296,71 @@ document.addEventListener('DOMContentLoaded', () => {
   applyPlatformUI(activePlatform);
   applyLatestRelease();
 
+  // Wire manual platform switcher buttons
+  document.querySelectorAll('#heroPlatformSwitcher .platform-switch-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-platform');
+      if (target) applyPlatformUI(target);
+    });
+  });
+
+  // Wire mobile copy & Web Share actions
+  const copyBtn = document.getElementById('btnCopyDesktopLink');
+  const copyTitle = document.getElementById('btnCopyDesktopTitle');
+  const copySub = document.getElementById('btnCopyDesktopSub');
+  const shareBtn = document.getElementById('btnShareDesktopLink');
+
+  if (copyBtn) {
+    let copyTimer = null;
+    copyBtn.addEventListener('click', async () => {
+      const urlToCopy = resolvedAssets.portable || RELEASES_PAGE_URL;
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(urlToCopy);
+          copied = true;
+        }
+      } catch (e) { /* fallback below */ }
+      if (!copied) {
+        const tmp = document.createElement('textarea');
+        tmp.value = urlToCopy;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.opacity = '0';
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { copied = document.execCommand('copy'); } catch (e) { /* ignore */ }
+        document.body.removeChild(tmp);
+      }
+      if (copied && copyTitle && copySub) {
+        copyTitle.textContent = t('dl_mobile_copied_title', 'הקישור הועתק ללוח!');
+        copySub.textContent = t('dl_mobile_copied_sub', 'הדביקו במחשב להורדה ישירה');
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyTitle.textContent = t('dl_mobile_copy_title', 'העתק קישור הורדה למחשב');
+          copySub.textContent = t('dl_mobile_copy_sub', 'לפתיחה בדפדפן במחשב');
+        }, 2600);
+      }
+    });
+  }
+
+  if (shareBtn && typeof navigator.share === 'function') {
+    shareBtn.hidden = false;
+    shareBtn.addEventListener('click', async () => {
+      try {
+        await navigator.share({
+          title: 'TypesetOK',
+          text: t('dl_note_mobile', 'TypesetOK Desktop Publishing'),
+          url: RELEASES_PAGE_URL
+        });
+      } catch (e) { /* user cancelled or share unavailable */ }
+    });
+  }
+
+  document.addEventListener('tok:languagechange', () => {
+    applyPlatformUI(activePlatform);
+  });
+
   // 5b. Scroll Reveal Observer (CSS hides .reveal-on-scroll only under .js-reveal)
   const reveals = document.querySelectorAll('.reveal-on-scroll');
   document.documentElement.classList.add('js-reveal');
