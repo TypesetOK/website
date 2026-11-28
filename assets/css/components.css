@@ -781,17 +781,18 @@
 @media (max-width: 600px) {
   .floating-download-widget,
   [dir="ltr"] .floating-download-widget {
-    padding: 5px 8px 5px 5px;
-    bottom: 16px;
+    padding: 4px 6px 4px 4px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    max-width: calc(100vw - 80px);
   }
 
   .floating-download-widget {
-    left: 16px;
+    left: 14px;
   }
 
   [dir="ltr"] .floating-download-widget {
-    right: 16px;
-    padding: 5px 5px 5px 8px;
+    right: 14px;
+    padding: 4px 4px 4px 6px;
   }
 
   .floating-widget-info {
@@ -799,8 +800,14 @@
   }
 
   .floating-widget-badge {
-    width: 30px;
-    height: 30px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .floating-download-btn {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 12.5px;
   }
 }
 
