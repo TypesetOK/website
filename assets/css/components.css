@@ -1022,6 +1022,8 @@
 .comparison-after {
   grid-area: 1 / 1;
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   box-sizing: border-box;
 }
@@ -1045,46 +1047,35 @@
 
 .comparison-inner {
   width: 100%;
-  padding: 64px var(--space-8) var(--space-8);
+  padding: var(--space-6) var(--space-8) var(--space-8);
   box-sizing: border-box;
 }
 
 .comp-badge {
-  position: absolute;
-  top: 16px;
-  padding: 3px 10px;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px var(--space-8);
   font-size: 12px;
   font-weight: 700;
-  border-radius: var(--radius-xs);
-  z-index: 5;
-  /* Each label owns one half, so the two never overlap at the 50% position. */
-  max-width: calc(50% - 28px);
+  line-height: 1.4;
+  border-bottom: 1px solid var(--paper-border);
+  box-sizing: border-box;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .comp-badge-before {
-  left: 14px;
-  background: rgba(220, 38, 38, 0.1);
+  justify-content: flex-end;
+  background: rgba(220, 38, 38, 0.08);
   color: #B91C1C;
-  border: 1px solid rgba(220, 38, 38, 0.28);
 }
 
 .comp-badge-after {
-  right: 14px;
-  background: rgba(29, 99, 237, 0.1);
+  justify-content: flex-start;
+  background: rgba(29, 99, 237, 0.08);
   color: #1551CA;
-  border: 1px solid rgba(29, 99, 237, 0.3);
-}
-
-[dir="ltr"] .comp-badge-before {
-  left: auto;
-  right: 14px;
-}
-[dir="ltr"] .comp-badge-after {
-  right: auto;
-  left: 14px;
 }
 
 .comparison-handle {
@@ -1773,8 +1764,8 @@
     gap: var(--space-6);
   }
 
-  .comparison-inner {
-    padding: 56px var(--space-4) var(--space-6);
+  .site-footer {
+    padding-bottom: 84px;
   }
 
   /* Wide tables scroll sideways with the row label pinned, instead of
@@ -1820,6 +1811,44 @@
   .talmud-tosafot {
     border: none;
     padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* On narrow phones, stack Before & After as full-width cards so neither text nor badges are sliced or truncated. */
+  .comp-presets-bar,
+  .comparison-handle {
+    display: none;
+  }
+
+  .comparison-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .comparison-before,
+  .comparison-after {
+    border-radius: var(--radius-md);
+    border: 1px solid var(--paper-border);
+    box-shadow: var(--paper-shadow);
+    overflow: hidden;
+    clip-path: none !important;
+  }
+
+  .comparison-inner {
+    width: 100% !important;
+    padding: var(--space-4);
+  }
+
+  .comp-badge {
+    justify-content: flex-start;
+    padding: 10px var(--space-4);
+    white-space: normal;
   }
 }
 
