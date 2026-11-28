@@ -1379,6 +1379,13 @@
 
 .bento-card-span-2 {
   grid-column: span 2;
+  background: linear-gradient(145deg, rgba(29, 99, 237, 0.08) 0%, var(--color-bg-paper) 65%);
+  border-color: rgba(59, 130, 246, 0.24);
+}
+
+[data-theme="light"] .bento-card-span-2 {
+  background: linear-gradient(145deg, rgba(29, 99, 237, 0.05) 0%, var(--color-bg-paper) 65%);
+  border-color: rgba(29, 99, 237, 0.2);
 }
 
 /* Six cards in a 3-column grid (first one double width) leave the last card
@@ -1727,22 +1734,22 @@
   }
 
   .story-scene-card {
-    padding: var(--space-5);
-    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
   }
 
   .scene-content p {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
   }
 
   .bento-grid {
     grid-template-columns: 1fr;
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 
   .bento-card {
-    padding: var(--space-5);
-    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
   }
 
   .bento-desc {
