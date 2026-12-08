@@ -238,24 +238,26 @@
   color: var(--ink);
 }
 
-.comp-badge {
-  position: absolute;
-  top: 12px;
-  inset-inline-start: 12px;
-  z-index: 2;
-  padding: 4px 10px;
-  background: var(--surface-soft);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  color: var(--ink-soft);
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
+.comp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 14px;
 }
 
-.comp-badge-after {
-  background: var(--blue-soft);
-  border-color: #C7D6F8;
-  color: var(--blue-hover);
+.comp-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.comp-legend-arrow {
+  color: var(--ink-muted);
 }
 
 .comp-note {
@@ -320,7 +322,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 14px;
 }
 
 .comp-preset-btn {

@@ -257,15 +257,17 @@
           <p>הזיזו את הסליידר וראו מה קורה לשורות: בוורד הן נמתחות ונשברות, וב־TypesetOK הן מסתדרות לרוחב אחיד.</p>
         </div>
 
-        <div class="comp-presets" role="group" aria-label="בחירת מצב תצוגה">
-          <button type="button" class="comp-preset-btn" id="compPresetBefore">וורד (לפני)</button>
-          <button type="button" class="comp-preset-btn" id="compPresetHalf">חצי־חצי</button>
-          <button type="button" class="comp-preset-btn" id="compPresetAfter">TypesetOK (אחרי)</button>
+        <div class="comp-bar">
+          <p class="comp-legend"><span>וורד</span><span class="comp-legend-arrow" aria-hidden="true">↔</span><span>TypesetOK</span></p>
+          <div class="comp-presets" role="group" aria-label="בחירת מצב תצוגה">
+            <button type="button" class="comp-preset-btn" id="compPresetBefore">וורד (לפני)</button>
+            <button type="button" class="comp-preset-btn" id="compPresetHalf">חצי־חצי</button>
+            <button type="button" class="comp-preset-btn" id="compPresetAfter">TypesetOK (אחרי)</button>
+          </div>
         </div>
 
         <div class="comparison-wrapper" id="comparisonContainer" role="group" aria-label="השוואת עימוד בין וורד ל־TypesetOK">
           <div class="comparison-before">
-            <span class="comp-badge">וורד</span>
             <div class="comparison-inner">
               <h4>הלכות דעות — פרק ראשון</h4>
               <p>
@@ -286,7 +288,6 @@
           </div>
 
           <div class="comparison-after" id="comparisonAfter">
-            <span class="comp-badge comp-badge-after">TypesetOK</span>
             <div class="comparison-inner">
               <h4>הִלְכוֹת דֵּעוֹת — פֶּרֶק רִאשׁוֹן</h4>
               <p lang="he">
