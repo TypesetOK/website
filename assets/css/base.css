@@ -291,6 +291,7 @@ ol {
   min-height: 42px;
   padding: 8px 20px;
   font-size: 1rem;
+  white-space: nowrap;
 }
 
 .header-tools {
@@ -370,6 +371,10 @@ ol {
 @media (max-width: 380px) {
   .brand span {
     display: none;
+  }
+
+  .header-cta {
+    padding: 6px 12px;
   }
 }
 
