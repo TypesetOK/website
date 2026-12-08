@@ -1,14 +1,14 @@
 {
-  "name": "TypesetOK — תוכנת עימוד שולחנית מקצועית",
+  "name": "TypesetOK — עימוד ספרים בעברית",
   "short_name": "TypesetOK",
-  "description": "מערכת עימוד ופרסום שולחני (DTP) מודרנית בקוד פתוח לטיפוגרפיה עברית, ספרי קודש ומסמכי ענק ב-Rust.",
+  "description": "תוכנה חינמית לעימוד ספרים בעברית, עם ניקוד וטעמים במקום וקובץ שמוכן לבית הדפוס.",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0B0E14",
-  "theme_color": "#1D63ED",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
   "icons": [
     {
       "src": "assets/images/favicon.svg",
