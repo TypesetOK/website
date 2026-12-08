@@ -51,7 +51,9 @@ document.addEventListener('DOMContentLoaded', () => {
       handle.style.right = 'auto';
     }
 
-    handle.setAttribute('aria-valuenow', Math.round(percentage));
+    const rounded = Math.round(percentage);
+    handle.setAttribute('aria-valuenow', rounded);
+    handle.setAttribute('aria-valuetext', `${rounded} אחוז TypesetOK`);
   }
 
   function handleMove(clientX) {
