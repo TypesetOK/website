@@ -73,6 +73,7 @@ code {
   padding: 1px 6px;
   direction: ltr;
   unicode-bidi: embed;
+  white-space: nowrap;
 }
 
 pre {
@@ -87,6 +88,7 @@ pre code {
   padding: 0;
   border: 0;
   background: none;
+  white-space: pre;
 }
 
 .dev-list li + li {
