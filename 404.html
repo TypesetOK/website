@@ -1,57 +1,37 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-theme="dark">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <base href="/website/">
   <meta name="robots" content="noindex">
-  <title>404 — עמוד לא נמצא | TypesetOK (TOK)</title>
+  <title>העמוד לא נמצא — TypesetOK</title>
+
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <meta name="theme-color" content="#FAF8F5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@800&family=Heebo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/reset.css">
-  <link rel="stylesheet" href="assets/css/main.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/a11y-motion.css">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/download.css">
 </head>
-<body style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center;">
+<body>
 
-  <div class="paper-sheet paper-sheet-crops" style="max-width: 560px; width: 100%; padding: 48px 32px; background-color: var(--paper-bg); color: var(--paper-ink); border: 1px solid var(--paper-border); border-radius: var(--radius-md); box-shadow: var(--paper-shadow);">
-    <img src="assets/images/logo-96.webp" alt="TypesetOK" width="56" height="56" style="margin: 0 auto 20px auto; border-radius: 8px;">
-    
-    <div style="font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: #1D63ED; margin-bottom: 8px;">
-      שגיאה 404 • PAGE NOT FOUND
+  <main class="dl-page">
+    <div class="wrap">
+      <div class="dl-card">
+        <img src="assets/images/logo-96.webp" alt="" width="56" height="56">
+        <p class="eyebrow">שגיאה 404</p>
+        <h1>העמוד לא נמצא</h1>
+        <p>הקישור שאליו הגעתם שגוי, הועבר או נמחק.</p>
+        <a class="btn btn-primary btn-block" href="index.html">חזרה לדף הבית</a>
+        <p class="dl-extra">רוצים להוריד את התוכנה? <a href="download.html">עמוד ההורדה</a></p>
+      </div>
     </div>
-
-    <h1 style="font-size: var(--font-size-3xl); font-weight: 800; color: var(--paper-ink); margin-bottom: 16px;">
-      העמוד המבוקש אינו קיים
-    </h1>
-
-    <p style="font-size: 16px; color: var(--paper-ink-secondary); line-height: 1.6; margin-bottom: 28px;">
-      נראה שהקישור אליו הגעתם שגוי, הועבר או נמחק. עמודי העימוד של TypesetOK מחכים לכם בדף הבית.
-    </p>
-
-    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-      <a href="./" class="btn btn-primary btn-lg">
-        <span>חזרה לדף הבית</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-      </a>
-      <a href="https://github.com/TypesetOK/typesetok" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
-        מאגר ה-GitHub
-      </a>
-    </div>
-  </div>
-
-  <div style="margin-top: 24px; font-family: var(--font-mono); font-size: 11px; color: var(--color-ink-muted);">
-    TypesetOK Desktop Publishing System • UAX #9 &amp; ISO 15930
-  </div>
+  </main>
 
 </body>
 </html>
