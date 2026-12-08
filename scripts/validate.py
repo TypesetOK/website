@@ -16,6 +16,8 @@ def log_pass(msg):
 def log_fail(msg):
     print(f"  \033[91m[FAIL]\033[0m {msg}")
 
+PAGE_FILES = ["index.html", "download.html", "developers.html", "guide.html", "404.html"]
+
 def main():
     print("==================================================")
     print("TypesetOK Website — CI Integrity & Quality Checker")
@@ -35,14 +37,12 @@ def main():
         "README.md",
         "assets/images/logo.jpg",
         "assets/images/favicon.svg",
-        "assets/css/tokens.css",
-        "assets/css/reset.css",
-        "assets/css/main.css",
-        "assets/css/components.css",
+        "assets/css/base.css",
+        "assets/css/home.css",
+        "assets/css/download.css",
+        "assets/css/developers.css",
         "assets/css/a11y-motion.css",
-        "assets/js/main.js",
-        "assets/js/i18n.js",
-        "assets/js/a11y.js",
+        "assets/js/site.js",
         "assets/js/before-after.js"
     ]
 
@@ -78,7 +78,7 @@ def main():
             if last != tag:
                 self.errors.append(f"Mismatched tag: expected </{last}>, got </{tag}>")
 
-    for html_file in ["index.html", "404.html"]:
+    for html_file in PAGE_FILES:
         with open(html_file, "r", encoding="utf-8") as f:
             content = f.read()
         checker = TagChecker(html_file)
@@ -91,7 +91,7 @@ def main():
 
     # 3. Asset Reference Validation
     print("\n3. Validating Asset References (Relative paths):")
-    for html_file in ["index.html", "404.html"]:
+    for html_file in PAGE_FILES:
         with open(html_file, "r", encoding="utf-8") as f:
             html = f.read()
         srcs = re.findall(r'src=["\']([^"\']+)["\']', html)
