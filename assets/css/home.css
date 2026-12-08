@@ -225,6 +225,7 @@
 
 .comparison-inner {
   padding: clamp(28px, 4vw, 44px);
+  overflow-wrap: break-word;
 }
 
 .comparison-inner h4 {
@@ -455,6 +456,29 @@
   .trust-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* What's new ------------------------------------------------------------- */
+
+.news-list {
+  max-width: 70ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-list li {
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+
+.news-list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.news-list strong {
+  color: var(--ink);
 }
 
 /* Closing CTA ------------------------------------------------------------ */
