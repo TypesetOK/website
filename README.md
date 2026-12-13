@@ -66,4 +66,5 @@ Static Hebrew-first website for **TypesetOK**, a free open-source Hebrew typeset
 
 ## רישיון
 
-ראו [LICENSE.md](LICENSE.md).
+האתר ונכסיו כפופים לרישיון הייעודי בקובץ [LICENSE.md](LICENSE.md) (`TOK-WEB v1.0`).
+תוכנת העימוד עצמה (`TypesetOK/typesetok`) כפופה לרישיון הנפרד שלה (`TOK-NCCL v1.2`) ב[מאגר התוכנה הראשי](https://github.com/TypesetOK/typesetok/blob/main/LICENSE.md).
