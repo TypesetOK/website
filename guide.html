@@ -32,18 +32,24 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="TypesetOK — דף הבית">
-        <img src="assets/images/logo-96.webp" alt="" width="36" height="36">
-        <span>TypesetOK</span>
+        <img src="assets/images/logo-96.webp" alt="" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">TypesetOK</span>
+          <span class="brand-sub">עימוד ספרים בעברית</span>
+        </span>
       </a>
 
       <nav class="nav" aria-label="ניווט ראשי">
         <a href="index.html#how">איך זה עובד</a>
         <a href="index.html#examples">דוגמאות</a>
         <a href="index.html#faq">שאלות</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="guide.html" aria-current="page">מדריך קצר</a>
+        <a href="download.html">הורדה</a>
+        <a href="developers.html">למפתחים</a>
       </nav>
 
       <div class="header-tools">
-        <a class="btn btn-primary header-cta" href="download.html">הורדה חינם</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="פתיחת תפריט">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -60,7 +66,9 @@
           <li><a href="index.html#how">איך זה עובד</a></li>
           <li><a href="index.html#examples">דוגמאות</a></li>
           <li><a href="index.html#faq">שאלות</a></li>
+          <li><a href="guide.html" aria-current="page">מדריך קצר</a></li>
           <li><a href="download.html">הורדה חינם</a></li>
+          <li><a href="developers.html">למפתחים</a></li>
         </ul>
       </nav>
     </div>
@@ -137,6 +145,17 @@
       </div>
     </div>
   </footer>
+
+  <a class="floating-cta" id="floatingCta" href="download.html" aria-hidden="true" tabindex="-1">
+    <span class="cta-label">הורדה חינם</span>
+    <span class="cta-mark" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12"></path>
+        <path d="m7 11 5 5 5-5"></path>
+        <path d="M5 21h14"></path>
+      </svg>
+    </span>
+  </a>
 
   <script src="assets/js/site.js"></script>
 </body>
