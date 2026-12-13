@@ -34,6 +34,38 @@
     });
   }
 
+  // Floating download button: visible only when no main download button is in view.
+  var floatingCta = document.getElementById('floatingCta');
+  var mainDownloads = document.querySelectorAll('[data-main-download]');
+
+  if (floatingCta) {
+    var setFloatingVisible = function (visible) {
+      floatingCta.classList.toggle('is-visible', visible);
+      floatingCta.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      floatingCta.tabIndex = visible ? 0 : -1;
+    };
+
+    if (mainDownloads.length && 'IntersectionObserver' in window) {
+      var visibleSet = new Set();
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            visibleSet.add(entry.target);
+          } else {
+            visibleSet.delete(entry.target);
+          }
+        });
+        setFloatingVisible(visibleSet.size === 0);
+      }, { threshold: 0.05 });
+
+      mainDownloads.forEach(function (el) {
+        observer.observe(el);
+      });
+    } else {
+      setFloatingVisible(true);
+    }
+  }
+
   // Show the real latest release number when GitHub answers.
   // The page ships with a static fallback, so this is optional.
   var slots = document.querySelectorAll('[data-release-version]');
